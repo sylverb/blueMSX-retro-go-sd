@@ -1,7 +1,7 @@
 # Changelog
 
-## [v0.0.1]
-Initial core version for blueMSX
+## [v1.0.0]
+Stable version release
 
 ### Added
 
