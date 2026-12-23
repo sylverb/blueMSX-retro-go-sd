@@ -99,7 +99,9 @@ error:
         *size = (uint32_t)stat.size;
         // Store in flash if file is larger than 128KB or is a bios file
         if ((*size > 128*1024) || (strncmp(fileName, "/bios/", 6) == 0)) {
-            uint8_t *data_pointer = odroid_overlay_cache_file_in_flash(fileName, (uint32_t *)size, false);
+            /* B cancels the "Caching game…" pass and hot-boots the launcher.
+             * Bridge falls back to the non-cancellable slot on old firmware. */
+            uint8_t *data_pointer = odroid_overlay_cache_file_in_flash_cancellable(fileName, (uint32_t *)size, false);
             return data_pointer;
         } else {
 #ifndef GNW_DISABLE_COMPRESSION

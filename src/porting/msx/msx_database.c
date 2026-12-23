@@ -168,7 +168,7 @@ int8_t msx_get_game_info(const retro_emulator_file_t *active_file, RomInfo *resu
     if (strcmp(active_file->ext, "lzma") == 0) {
         printf("Decompressing MSX ROM...\n");
         uint32_t src_size = 0;
-        const uint8_t *src_data = odroid_overlay_cache_file_in_flash(active_file->path, &src_size, false);
+        const uint8_t *src_data = odroid_overlay_cache_file_in_flash_cancellable(active_file->path, &src_size, false);
         uint8_t *dest = MSX_ROM_UNPACK_BUF;
         uint32_t available_size = MSX_ROM_UNPACK_SIZE;
 
@@ -182,7 +182,7 @@ int8_t msx_get_game_info(const retro_emulator_file_t *active_file, RomInfo *resu
 
     if (strcmp(active_file->ext, "cdk") == 0) {
         uint32_t src_size = 0;
-        const uint8_t *src_data = odroid_overlay_cache_file_in_flash(active_file->path, &src_size, false);
+        const uint8_t *src_data = odroid_overlay_cache_file_in_flash_cancellable(active_file->path, &src_size, false);
         if (msx_calculate_sha1_cdk_stream(src_data, src_size, sha1)) {
             return msx_find_rom_info(sha1, result);
         }

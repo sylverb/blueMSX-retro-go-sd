@@ -1771,7 +1771,9 @@ static void insertGame() {
 #endif
                 {
                     uint32_t rom_size;
-                    uint8_t *rom_data = odroid_overlay_cache_file_in_flash(ACTIVE_FILE->path, &rom_size, false);
+                    /* B cancels the "Caching game…" pass and hot-boots the launcher.
+                     * Bridge falls back to the non-cancellable slot on old firmware. */
+                    uint8_t *rom_data = odroid_overlay_cache_file_in_flash_cancellable(ACTIVE_FILE->path, &rom_size, false);
                     if (rom_data == NULL) {
                         return;
                     }
